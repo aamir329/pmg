@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Precious Mothers Guild Foundation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI", Arial, sans-serif;
+  background:linear-gradient(to bottom, #2e5d46, #0f2e21);
+  color:#fff;
+  text-align:center;
+}
+header{padding:30px 15px;}
+header img{width:140px;}
+h1{margin:10px 0 5px;}
+h2{font-weight:normal;font-size:18px;color:#ddd;}
+section{padding:25px 15px;max-width:950px;margin:auto;}
+.card{
+  background:rgba(255,255,255,0.08);
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:30px;
+}
+ul{text-align:left;line-height:1.9;}
+
+/* SLIDESHOW */
+.slide{display:none;}
+.slide.active{display:block;}
+.slide img{width:25%;border-radius:10px;cursor:pointer;}
+.slideshow-container {
+  /* Set a maximum width for the whole slideshow container */
+  max-width: 80px; 
+  /* Set a fixed height for the container, adjust as needed */
+  height: 40px;
+  /* Centers the container horizontally on the page */
+  margin: auto; 
+  /* Hides any overflow if images are slightly off in aspect ratio */
+  overflow: hidden; 
+}
+
+.slideshow-container img {
+  /* Make image width 25% of the container width */
+  width: 100%;
+  /* Make image height 50% of the container height */
+  height: 100%; 
+  /* Ensure the image fits inside the container without stretching, 
+     maintaining its aspect ratio. It may leave some empty space (e.g., a letterbox effect) */
+  object-fit: contain; 
+  /* Alternative: use 'cover' to make the image fill the container, 
+     cropping parts of the image if the aspect ratio doesn't match */
+  /* object-fit: cover; */
+}
+
+/* TIMELINE */
+.timeline{border-left:3px solid #fff;padding-left:20px;text-align:left;}
+.timeline-item{margin-bottom:20px;}
+.timeline-item span{font-weight:bold;color:#ffd966;}
+
+/* NEWS */
+.news-item{margin-bottom:15px;text-align:left;}
+
+/* BUTTONS */
+.buttons{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.btn{
+  padding:15px;border-radius:8px;
+  color:#fff;font-weight:bold;
+  cursor:pointer;text-decoration:none;
+}
+.facebook{background:#1877f2;}
+.whatsapp{background:#25d366;}
+.gallery{background:#db4437;}
+.donate{background:#c0392b;}
+
+/* MODALS */
+#donateBox,#imgModal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.8);z-index:999;
+}
+.modal-content{
+  background:#fff;color:#000;
+  max-width:600px;margin:6% auto;
+  padding:25px;border-radius:10px;
+}
+.modal-content img{width:100%;border-radius:10px;}
+.close{text-align:right;cursor:pointer;color:red;font-weight:bold;}
+
+footer{
+  background:rgba(0,0,0,0.3);
+  padding:15px;font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo2.jpg">
+  <h1>Precious Mothers Guild Foundation</h1>
+  <h2>Humanitarian • Women • Children • Community</h2>
+</header>
+
+<section>
+
+<div class="card">
+<h3>About Us</h3>
+<p>
+PMG Foundation is a faith-based, community-driven non-profit organisation
+dedicated to empowering women, supporting children and strengthening families.
+</p>
+</div>
+
+<div class="card">
+<h3>Our Core Programs</h3>
+<ul>
+<li>🧕 Women Empowerment</li>
+<li>🎓 Education Support</li>
+<li>🍲 Humanitarian Relief</li>
+<li>🤝 Community Development</li>
+</ul>
+</div>
+
+<!-- 🔄 EVENT SLIDESHOW -->
+<div class="card">
+  <h3>📸 Featured Events</h3>
+  <div class="image-grid">
+    <img src="event.jpg" onclick="openImg(this.src)" alt="Ramadan Food Distribution">
+    <img src="event1.jpg" onclick="openImg(this.src)" alt="Widows Support Outreach">
+    <img src="event2.jpg" onclick="openImg(this.src)" alt="Community Empowerment Program">
+    <img src="event3.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event4.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event5.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event6.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event7.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event8.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event9.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event10.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event11.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event12.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event13.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event14.jpg" onclick="openImg(this.src)" alt="">
+    <img src="event16.png" onclick="openImg(this.src)" alt="">
+  </div>
+</div>
+
+<style>
+/* Image grid for slideshow */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); /* adjust image size */
+  gap: 10px;
+  justify-items: center;
+  align-items: center;
+}
+
+.image-grid img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.image-grid img:hover {
+  transform: scale(1.1);
+}
+</style>
+
+<!-- 🗓️ TIMELINE -->
+<div class="card">
+<h3>🗓️ Event Timeline</h3>
+<div class="timeline">
+<div class="timeline-item"><span>March 2026:</span> Ramadan Food Bank</div>
+<div class="timeline-item"><span>May 2026:</span> Women Skill Training</div>
+<div class="timeline-item"><span>July 2026:</span> Education Support Program</div>
+</div>
+</div>
+
+<!-- 📰 NEWS -->
+<div class="card">
+<h3>📰 News & Updates</h3>
+<div class="news-item">✅ 129 families supported last Ramadan</div>
+<div class="news-item">📢 Volunteers needed for upcoming outreach</div>
+<div class="news-item">🎉 PMG marks 6 years of impact</div>
+</div>
+
+<!-- 🌙 RAMADAN -->
+<div class="card">
+<h3>🌙 Ramadan Food Bank 1447AH</h3>
+<p>Supporting 200 vulnerable families across 5 states.</p>
+<ul> <li>📦 Raw food packages for families</li> <li>👩‍👧 Focus on widows-led households</li>
+ <li>📍 Coverage: Oyo, Ogun, Lagos, Kwara & Ondo</li> 
+<p><strong>Sponsor a Family:</strong> ₦40,000</p>
+<p><strong>Total Project Cost:</strong> ₦8,000,000</p>
+</div>
+
+<div class="card">
+<h3>Accountability & Transparency</h3>
+<p>We ensure responsible fund usage, documentation and donor updates.</p>
+</div>
+
+<h3>Connect With Us</h3>
+<div class="buttons">
+<a class="btn facebook" href="https://www.facebook.com/preciousmothers.guild/">Facebook</a>
+<a class="btn whatsapp" href="https://wa.me/2349060647008">WhatsApp</a>
+<a class="btn gallery" href="#">Gallery</a>
+<div class="btn donate" onclick="openDonate()">Donate</div>
+</div>
+
+</section>
+
+<!-- DONATE MODAL -->
+<div id="donateBox">
+<div class="modal-content">
+<div class="close" onclick="closeDonate()">✖</div>
+<h3>Donate</h3>
+<p><strong>Account:</strong> Precious Mothers Guild Foundation</p>
+<p><strong>Bank:</strong> First Bank</p>
+<p><strong>Account Number:</strong> 2046188078</p>
+</div>
+</div>
+
+<!-- IMAGE MODAL -->
+<div id="imgModal">
+<div class="modal-content">
+<div class="close" onclick="closeImg()">✖</div>
+<img id="modalImg">
+</div>
+</div>
+
+<footer>
+© 2026 Precious Mothers Guild Foundation
+</footer>
+
+<script>
+/* DONATE */
+function openDonate(){donateBox.style.display="block";}
+function closeDonate(){donateBox.style.display="none";}
+
+/* SLIDESHOW */
+let slides=document.querySelectorAll(".slide"),i=0;
+setInterval(()=>{
+slides[i].classList.remove("active");
+i=(i+1)%slides.length;
+slides[i].classList.add("active");
+},5000);
+
+/* IMAGE MODAL */
+function openImg(src){
+imgModal.style.display="block";
+modalImg.src=src;
+}
+function closeImg(){imgModal.style.display="none";}
+</script>
+
+</body>
+</html>
